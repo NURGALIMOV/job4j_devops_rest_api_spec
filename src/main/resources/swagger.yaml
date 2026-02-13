@@ -1,0 +1,44 @@
+openapi: 3.0.0
+info:
+  title: Calculator API
+  version: 1
+  description: API для выполнения операций сложения и хранения результатов.
+paths:
+  /calc/summarise:
+    post:
+      summary: Выполняет операцию сложения и сохраняет результат
+      operationId: summarise
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TwoArgs'
+      responses:
+        '200':
+          description: Результат операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+
+components:
+  schemas:
+    Result:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Первый аргумент операции
+          example: 3
+    TwoArgs:
+      type: object
+      properties:
+        first:
+          type: number
+          description: Первый аргумент операции
+          example: 1
+        second:
+          type: number
+          description: Второй аргумент операции
+          example: 2
